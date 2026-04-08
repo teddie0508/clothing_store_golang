@@ -25,7 +25,7 @@ func (r *PostgresProductRepository) Create(p *domain.Product) error {
 
 	query := `
         INSERT INTO products
-            (name, description, price, sale_price, quantity, options, image_url, created_at, updated_at)
+            (name, description, price, sale_price, quantity, options, image_url, create_at, updated_at)
         VALUES
             ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         RETURNING id`
@@ -48,7 +48,7 @@ func (r *PostgresProductRepository) Create(p *domain.Product) error {
 func (r *PostgresProductRepository) FindByID(id string) (*domain.Product, error) {
 	query := `
         SELECT id, name, description, price, sale_price,
-               quantity, options, image_url, created_at, updated_at
+               quantity, options, image_url, create_at, updated_at
         FROM products WHERE id = $1`
 
 	p := &domain.Product{}
@@ -79,8 +79,8 @@ func (r *PostgresProductRepository) FindByID(id string) (*domain.Product, error)
 func (r *PostgresProductRepository) FindAll() ([]*domain.Product, error) {
     query := `
         SELECT id, name, description, price, sale_price,
-               quantity, options, image_url, created_at, updated_at
-        FROM products ORDER BY created_at DESC`
+               quantity, options, image_url, create_at, updated_at
+        FROM products ORDER BY create_at DESC`
 
     rows, err := r.db.Query(query)
     if err != nil {

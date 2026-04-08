@@ -19,7 +19,7 @@ type Product struct {
     Quantity	int             `json:"quantity"`
     Options	ProductOptions  `json:"options"`
     ImageURL	string          `json:"image_url"`
-    CreatedAt	time.Time       `json:"created_at"`
+    CreatedAt	time.Time       `json:"create_at"`
     UpdatedAt	time.Time       `json:"updated_at"`
 
 	//Tinh % discount
